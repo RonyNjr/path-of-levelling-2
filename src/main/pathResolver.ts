@@ -62,7 +62,8 @@ export function guessClientTxtPathForProfileId(profileId: ProfileId): string {
 	const pathGuesses = getProfile(profileId).logFilePathGuesses;
 
 	var foundPath: string | undefined = undefined;
-	for (var pathGuess in pathGuesses) {
+	// for...of, not for...in: for...in iterates the array indices ("0", "1"), not the paths
+	for (const pathGuess of pathGuesses) {
 		try {
 			fs.accessSync(pathGuess, fs.constants.R_OK);
 
