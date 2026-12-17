@@ -11,6 +11,7 @@ export function AboutSettingsComponent() {
             <p>{t("Version")} {__APP_VERSION__}</p>
             <p>{t("Created by Kami Guru")}</p>
             <p>{t("Brazilian Portuguese translation by RonyNjr")}</p>
+            <p>{t("This product isn't affiliated with or endorsed by Grinding Gear Games in any way.")}</p>
             <p>{t("Special thanks to Lolcohol for the layout images, and RayOfSunshine for the additional assets.")}</p>
         </div>
     );

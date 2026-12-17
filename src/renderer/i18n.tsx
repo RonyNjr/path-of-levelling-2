@@ -82,6 +82,8 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
 		"Special thanks to Lolcohol for the layout images, and RayOfSunshine for the additional assets.":
 			"Agradecimentos especiais a Lolcohol pelas imagens dos mapas e a RayOfSunshine pelos recursos extras.",
 		"Brazilian Portuguese translation by RonyNjr": "Tradução para português do Brasil por RonyNjr",
+		"This product isn't affiliated with or endorsed by Grinding Gear Games in any way.":
+			"Este produto não é afiliado nem endossado pela Grinding Gear Games de forma alguma.",
 	},
 };
 

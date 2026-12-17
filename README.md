@@ -1,3 +1,13 @@
+# Path of Levelling 2 — versão em português (fork)
+
+Fork do [Path of Levelling 2](https://github.com/Kami-Guru/path-of-levelling-2) (Kami-Guru) com **português do Brasil**: telas, notas dos atos e das áreas com os nomes oficiais do jogo em pt-BR, leitura do nível com o jogo em português e filtro por nome do personagem (o nível dos colegas de grupo não interfere). Os builds para Linux (AppImage) estão nas [releases](https://github.com/RonyNjr/path-of-levelling-2/releases); o código fica no branch `pt-br`.
+
+**O que o app faz e o que não faz:** ele roda separado do jogo, numa janela transparente própria. Só **lê** o `Client.txt`, o log que o próprio jogo escreve, para saber a área e o nível, e você vê e escolhe esse caminho nas configurações. Ele **não** envia teclas, cliques nem comandos ao jogo, **não** lê a memória do jogo, **não** altera arquivos do jogo e **não** se conecta aos servidores da GGG. Os atalhos (Ctrl+Alt+S/Z/I/L/G) só mostram e escondem as janelas do próprio app. Isso segue a [política de ferramentas de terceiros da GGG](https://www.pathofexile.com/developer/docs#policy) para apps que rodam separados do jogo e leem os logs.
+
+*Este produto não é afiliado nem endossado pela Grinding Gear Games de forma alguma. / This product isn't affiliated with or endorsed by Grinding Gear Games in any way.*
+
+---
+
 # Path of Levelling 2
 
 A levelling overlay for Path Of Exile 2
