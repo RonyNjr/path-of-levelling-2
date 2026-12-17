@@ -1,0 +1,4 @@
+# Projeto do ai-memory compartilhado entre Codex e Claude Code neste repo.
+# Sem este arquivo o nome seria derivado do remoto upstream (Kami-Guru).
+workspace = "default"
+project = "ronynjr-path-of-levelling-2"
