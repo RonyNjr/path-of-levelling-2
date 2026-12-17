@@ -12,10 +12,12 @@ export class LogWatcherService {
 
 	constructor() {
 		this.newZoneRegex = RegExp('Generating level (.*) area "(.*)" with seed');
-		// The level-up line is written in the game's language:
+		// The level-up line is written in the game's language, for every character in the
+		// party, not just the player:
 		//   English:    ": Name (Class) is now level 12"
 		//   Portuguese: ": Name (Class) chegou ao nível 12"
-		this.levelUpRegex = RegExp("(?:is now level|chegou ao n[ií]vel) ([0-9]+)");
+		// Group 1 is the character name (when the line has it), group 2 the level.
+		this.levelUpRegex = /(?:: ([^\s:()]+)(?: \([^)]*\))? )?(?:is now level|chegou ao n[ií]vel) ([0-9]+)/g;
 
 		this.previousFileSize = 0;
 
@@ -179,10 +181,7 @@ export class LogWatcherService {
 
 		var newLines = buffer.toString();
 
-		var matches = newLines.match(this.levelUpRegex);
-		if (matches) {
-			playerLevel = parseInt(matches[1]);
-		}
+		playerLevel = this.findPlayerLevel(newLines);
 
 		var matches = newLines.match(this.newZoneRegex);
 		if (matches) {
@@ -191,5 +190,23 @@ export class LogWatcherService {
 		}
 
 		return { playerLevel, monsterLevel, zoneCode };
+	}
+
+	/** Most recent level up in these lines that belongs to the player's character(s).
+	 * Returns 0 (= no change) when there is none. Without a character name set, any level
+	 * up counts, like before. */
+	findPlayerLevel(newLines: string): number {
+		const characterNames = objectFactory.getSettingsService().getCharacterNames();
+
+		var playerLevel = 0;
+		for (const match of newLines.matchAll(this.levelUpRegex)) {
+			const name = match[1]?.toLowerCase();
+			if (characterNames.length > 0 && (!name || !characterNames.includes(name))) {
+				log.info("Ignoring level up of another character:", match[1]);
+				continue;
+			}
+			playerLevel = parseInt(match[2]);
+		}
+		return playerLevel;
 	}
 }

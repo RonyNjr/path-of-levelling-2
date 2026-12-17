@@ -86,6 +86,9 @@ export const GameSettingsZodSchema = z.object({
 	version: z.number(),
 	clientTxtPath: z.string(),
 	buildName: z.string(),
+	// Comma separated names of the player's characters. Level ups of other characters (e.g.
+	// party members) are ignored. Empty = accept any level up line, the original behaviour.
+	characterName: z.string(),
 	lastSessionState: LastSessionStateZodSchema,
 	uiSettings: UiSettingsZodSchema,
 });
@@ -98,6 +101,7 @@ export const DefaultPoE1GameSettings = GameSettingsZodSchema.extend({
 		.string()
 		.default("C:/SteamLibrary/steamapps/common/Path of Exile/logs/Client.txt"),
 	buildName: z.string().default("Default"),
+	characterName: z.string().default(""),
 	lastSessionState: LastSessionStateZodSchema.default({
 		zoneCode: "1_1_1",
 		monsterLevel: 1,
@@ -118,6 +122,7 @@ export const DefaultPoE2GameSettings = GameSettingsZodSchema.extend({
 		.string()
 		.default("C:/SteamLibrary/steamapps/common/Path of Exile 2/logs/Client.txt"),
 	buildName: z.string().default("Default"),
+	characterName: z.string().default(""),
 	lastSessionState: LastSessionStateZodSchema.default({
 		zoneCode: "G1_1",
 		monsterLevel: 1,

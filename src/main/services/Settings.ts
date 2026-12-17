@@ -52,6 +52,28 @@ export class SettingsService {
 		return objectFactory.getStateTracker().logWatcherActive;
 	}
 
+	/** The player's character names, lower case. Empty means any character is accepted. */
+	getCharacterNames(): string[] {
+		return this.getCharacterName()
+			.split(",")
+			.map((name) => name.trim().toLowerCase())
+			.filter((name) => name.length > 0);
+	}
+
+	getCharacterName(): string {
+		return objectFactory.getStoreService().getGameSetting('characterName') ?? '';
+	}
+
+	saveCharacterName(characterName: string): string {
+		const cleaned = characterName
+			.split(",")
+			.map((name) => name.trim())
+			.filter((name) => name.length > 0)
+			.join(", ");
+		objectFactory.getStoreService().setGameSetting('characterName', cleaned);
+		return this.getCharacterName();
+	}
+
 	getBuildName(): string {
 		return objectFactory.getStoreService().getGameSetting('buildName');
 	}

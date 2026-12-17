@@ -29,6 +29,21 @@ export function GeneralSettingsComponent({
         setFontSizeInput(String(fontSize));
     }, [fontSize]);
 
+    // Character name(s): level ups of other characters (party members) are ignored
+    const [characterName, setCharacterName] = useState('');
+    const [isCharacterNameSaved, setIsCharacterNameSaved] = useState(false);
+
+    useEffect(() => {
+        window.electron.getCharacterName().then((name) => setCharacterName(name));
+    }, []);
+
+    const handleSaveCharacterName = () => {
+        window.electron.saveCharacterName(characterName).then((savedName) => {
+            setCharacterName(savedName);
+            setIsCharacterNameSaved(true);
+        });
+    };
+
     // Language of the UI and of the built-in notes and zone names. Saving it also reloads the
     // zone notes in the main process; the shared context re-renders every overlay window.
     const handleLanguageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -117,6 +132,28 @@ export function GeneralSettingsComponent({
                     <option value="en">English</option>
                     <option value="pt-BR">Português (Brasil)</option>
                 </select>
+            </div>
+            <div className="CharacterNameWrapper">
+                <label className="SettingsLabel">
+                    {t("Character name:")}
+                    <input
+                        className="CharacterNameInput"
+                        name="characterName"
+                        value={characterName}
+                        placeholder={t("e.g. MyWitch")}
+                        onChange={(e) => {
+                            setCharacterName(e.target.value);
+                            setIsCharacterNameSaved(false);
+                        }}
+                        style={{ marginLeft: 8 }}
+                    />
+                </label>
+                <button onClick={handleSaveCharacterName} style={{ marginLeft: 8 }}>
+                    {isCharacterNameSaved ? t("Saved!") : t("Save")}
+                </button>
+                <p>
+                    {t("Only level ups of these characters are tracked, so party members don't change your level. Separate several names with commas. Leave empty to track any level up.")}
+                </p>
             </div>
             <div className="HotkeysWrapper">
                 <h3>{t("Hotkeys")}</h3>

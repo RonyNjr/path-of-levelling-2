@@ -21,6 +21,8 @@ type channelReturnTypeMapping = {
 	saveFontSize: number;
 	getLanguage: string;
 	saveLanguage: string;
+	getCharacterName: string;
+	saveCharacterName: string;
 
 	getClientPath: string;
 	saveClientPath: boolean;
@@ -85,6 +87,7 @@ type channelRequestTypeMapping = {
 
 	saveFontSize: number;
 	saveLanguage: string;
+	saveCharacterName: string;
 
 	saveClientPath: string;
 

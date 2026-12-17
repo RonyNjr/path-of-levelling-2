@@ -13,6 +13,8 @@ declare global {
 			saveFontSize: (fontSize: number) => void;
 			getLanguage: () => Promise<string>;
 			saveLanguage: (language: string) => Promise<string>;
+			getCharacterName: () => Promise<string>;
+			saveCharacterName: (characterName: string) => Promise<string>;
 
 			// Client.txt tracking
 			getIsClientWatcherActive: () => Promise<boolean>;

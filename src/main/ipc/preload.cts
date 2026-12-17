@@ -43,6 +43,9 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	saveFontSize: async (fontSize: number) => ipcRendererInvokePost("saveFontSize", fontSize),
 	getLanguage: async () => ipcRendererInvokeGet("getLanguage"),
 	saveLanguage: async (language: string) => ipcRendererInvokePost("saveLanguage", language),
+	getCharacterName: async () => ipcRendererInvokeGet("getCharacterName"),
+	saveCharacterName: async (characterName: string) =>
+		ipcRendererInvokePost("saveCharacterName", characterName),
 
 	getIsClientWatcherActive: async () => ipcRendererInvokeGet("getIsClientWatcherActive"),
 	getClientPath: async () => ipcRendererInvokeGet("getClientPath"),

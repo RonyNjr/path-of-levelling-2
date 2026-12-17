@@ -35,6 +35,10 @@ const translations: Record<Exclude<Language, "en">, Record<string, string>> = {
 		"General Settings": "Configurações gerais",
 		"Font Size:": "Tamanho da fonte:",
 		"Language / Idioma:": "Idioma / Language:",
+		"Character name:": "Nome do personagem:",
+		"e.g. MyWitch": "ex.: MinhaBruxa",
+		"Only level ups of these characters are tracked, so party members don't change your level. Separate several names with commas. Leave empty to track any level up.":
+			"Só as subidas de nível destes personagens contam, assim o grupo não muda o seu nível. Separe vários nomes com vírgula. Deixe vazio para contar qualquer subida de nível.",
 		"Hotkeys": "Atalhos",
 		"Show/hide settings: Ctrl+Alt+s": "Mostrar/esconder configurações: Ctrl+Alt+s",
 		"Show/hide zone notes: Ctrl+Alt+z": "Mostrar/esconder notas: Ctrl+Alt+z",

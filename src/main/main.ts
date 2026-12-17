@@ -155,6 +155,14 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return objectFactory.getSettingsService().getFontSize();
 	});
 
+	ipcMainHandle("getCharacterName", async (_) => {
+		return objectFactory.getSettingsService().getCharacterName();
+	});
+
+	ipcMainHandle("saveCharacterName", async (_, characterName) => {
+		return objectFactory.getSettingsService().saveCharacterName(characterName);
+	});
+
 	ipcMainHandle("getLanguage", async (_) => {
 		return objectFactory.getSettingsService().getLanguage();
 	});
